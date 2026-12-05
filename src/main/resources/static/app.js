@@ -14,13 +14,19 @@ document.addEventListener('DOMContentLoaded', async () => {
         .toISOString().slice(0, 10);
 
     $('hallName').addEventListener('change', updateHallFields);
+
+    // Customer name: allow only letters and spaces
+    $('customerName').addEventListener('input', function () {
+        this.value = this.value.replace(/[^a-zA-Z ]/g, '');
+    });
+
     $('bookingForm').addEventListener('submit', saveBooking);
 
     await loadHalls();
     await loadBookings();
 });
 
-// Improved API request function
+// API request function
 async function request(url, options = {}) {
     let res;
 
@@ -231,6 +237,18 @@ async function saveBooking(e) {
     const id = $('bookingId').value;
     const h = hallData[$('hallName').value];
 
+    const customerName = $('customerName').value.trim();
+
+    // Validate customer name
+    if (!/^[A-Za-z ]+$/.test(customerName)) {
+        showMessage(
+            'Customer name must contain only letters and spaces.',
+            'warning'
+        );
+        $('customerName').focus();
+        return;
+    }
+
     if (!h || h.capacity <= 50) {
         showMessage(
             'Choose a valid hall with capacity greater than 50.',
@@ -240,7 +258,7 @@ async function saveBooking(e) {
     }
 
     const dto = {
-        customerName: $('customerName').value.trim(),
+        customerName: customerName,
         hallName: $('hallName').value,
         eventDate: $('eventDate').value,
         hallCapacity: h.capacity,
