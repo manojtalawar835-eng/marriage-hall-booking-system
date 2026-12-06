@@ -344,7 +344,7 @@
                                     class="form-control"
                                     placeholder="Enter customer name"
                                     pattern="[A-Za-z ]+"
-                                    title="Only English letters and spaces are allowed.">
+                                    title="Use English letters only. Spaces are allowed between names.">
 
                                 <div class="form-text">
                                     Only uppercase and lowercase English letters are allowed.
@@ -412,11 +412,13 @@
                                     type="number"
                                     id="hallCapacity"
                                     name="hallCapacity"
-                                    readonly
+                                    min="51"
+                                    step="1"
+                                    required
                                     class="form-control">
 
                                 <div class="form-text">
-                                    Selected hall capacity (must be above 50).
+                                    Editable capacity. Must be greater than 50.
                                 </div>
 
                             </div>
@@ -436,11 +438,13 @@
                                     type="number"
                                     id="rentAmount"
                                     name="rentAmount"
-                                    readonly
+                                    min="0.01"
+                                    step="0.01"
+                                    required
                                     class="form-control">
 
                                 <div class="form-text">
-                                    Automatically set based on the selected hall.
+Editable rent amount. Must be greater than zero.
                                 </div>
 
                             </div>

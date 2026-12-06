@@ -15,9 +15,15 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     $('hallName').addEventListener('change', updateHallFields);
 
-    // Customer name: allow only letters and spaces
+    // Customer name: block numbers and special characters while typing/pasting.
+    // Only uppercase/lowercase English letters and spaces are accepted.
     $('customerName').addEventListener('input', function () {
-        this.value = this.value.replace(/[^a-zA-Z ]/g, '');
+        const cursorPosition = this.selectionStart;
+        const cleanedValue = this.value.replace(/[^a-zA-Z ]/g, '').replace(/\s{2,}/g, ' ');
+        if (this.value !== cleanedValue) {
+            this.value = cleanedValue;
+            this.setSelectionRange(Math.max(0, cursorPosition - 1), Math.max(0, cursorPosition - 1));
+        }
     });
 
     $('bookingForm').addEventListener('submit', saveBooking);
@@ -111,10 +117,7 @@ function updateHallFields() {
     const h = hallData[$('hallName').value];
 
     $('hallCapacity').value = h ? h.capacity : '';
-
-    $('rentAmount').value = h
-        ? '₹ ' + Number(h.rentAmount).toLocaleString('en-IN')
-        : '';
+    $('rentAmount').value = h ? Number(h.rentAmount) : '';
 }
 
 // Load all bookings
@@ -219,6 +222,9 @@ async function editBooking(id) {
         updateHallFields();
 
         $('eventDate').value = b.eventDate;
+        // Load the saved values so capacity and rent can be edited independently.
+        $('hallCapacity').value = b.hallCapacity;
+        $('rentAmount').value = b.rentAmount;
         $('bookingStatus').value = b.bookingStatus;
 
         $('modalTitle').textContent = 'Edit booking #' + id;
@@ -240,20 +246,30 @@ async function saveBooking(e) {
     const customerName = $('customerName').value.trim();
 
     // Validate customer name
-    if (!/^[A-Za-z ]+$/.test(customerName)) {
+    if (!/^[A-Za-z]+(?: [A-Za-z]+)*$/.test(customerName)) {
         showMessage(
-            'Customer name must contain only letters and spaces.',
+            'Customer name must contain English letters only. Use single spaces between names.',
             'warning'
         );
         $('customerName').focus();
         return;
     }
 
-    if (!h || h.capacity <= 50) {
-        showMessage(
-            'Choose a valid hall with capacity greater than 50.',
-            'danger'
-        );
+    const capacity = Number($('hallCapacity').value);
+    const rent = Number($('rentAmount').value);
+
+    if (!h) {
+        showMessage('Please choose a hall from the dropdown list.', 'danger');
+        return;
+    }
+    if (!Number.isInteger(capacity) || capacity <= 50) {
+        showMessage('Hall capacity must be a whole number greater than 50.', 'warning');
+        $('hallCapacity').focus();
+        return;
+    }
+    if (!Number.isFinite(rent) || rent <= 0) {
+        showMessage('Rent amount must be greater than zero.', 'warning');
+        $('rentAmount').focus();
         return;
     }
 
@@ -261,8 +277,8 @@ async function saveBooking(e) {
         customerName: customerName,
         hallName: $('hallName').value,
         eventDate: $('eventDate').value,
-        hallCapacity: h.capacity,
-        rentAmount: h.rentAmount,
+        hallCapacity: capacity,
+        rentAmount: rent,
         bookingStatus: $('bookingStatus').value
     };
 

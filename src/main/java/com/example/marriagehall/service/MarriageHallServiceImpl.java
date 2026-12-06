@@ -65,12 +65,17 @@ public class MarriageHallServiceImpl implements MarriageHallService {
         HallInfo info = hallCatalog.get(dto.getHallName());
         if (info == null) throw new IllegalArgumentException("Please select a hall from the available hall list.");
         if (info.capacity <= 50) throw new IllegalArgumentException("Hall capacity must be greater than 50.");
+        if (dto.getCustomerName() == null || !dto.getCustomerName().trim().matches("[A-Za-z]+(?: [A-Za-z]+)*"))
+            throw new IllegalArgumentException("Customer name must contain English letters only, with single spaces between names.");
+        if (dto.getHallCapacity() == null || dto.getHallCapacity() <= 50)
+            throw new IllegalArgumentException("Hall capacity must be greater than 50.");
+        if (dto.getRentAmount() == null || dto.getRentAmount().compareTo(BigDecimal.ZERO) <= 0)
+            throw new IllegalArgumentException("Rent amount must be greater than zero.");
         boolean conflict = currentId == null
             ? repository.existsByHallNameIgnoreCaseAndEventDateAndBookingStatusNotIgnoreCase(dto.getHallName(), dto.getEventDate(), "CANCELLED")
             : repository.existsByHallNameIgnoreCaseAndEventDateAndBookingStatusNotIgnoreCaseAndBookingIdNot(dto.getHallName(), dto.getEventDate(), "CANCELLED", currentId);
         if (conflict) throw new IllegalArgumentException("This hall is already booked for the selected date. Please choose another date or hall.");
-        dto.setHallCapacity(info.capacity);
-        dto.setRentAmount(info.rent);
+        // Keep the capacity and rent entered by the user; hall selection only supplies defaults in the UI.
         if (dto.getBookingStatus() == null || !List.of("CONFIRMED","PENDING","CANCELLED").contains(dto.getBookingStatus().toUpperCase(Locale.ROOT)))
             throw new IllegalArgumentException("Choose CONFIRMED, PENDING or CANCELLED status.");
         dto.setBookingStatus(dto.getBookingStatus().toUpperCase(Locale.ROOT));
