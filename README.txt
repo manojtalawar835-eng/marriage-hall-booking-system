@@ -6,11 +6,10 @@
 ![Home Page](home.png)
 
 ### 2. Booking Dashboard
-![Booking Dashboard](dashboard.png)
+![Booking Dashboard](dashboard%20.png)
 
 ### 3. Booking Report
-![Booking Report](booking-by-report.png)
-
+![Booking Report](booking%20by%20report.png)
 ---
 
 ## Requirements
