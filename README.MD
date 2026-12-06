@@ -18,7 +18,73 @@ The application helps manage marriage hall bookings, customer details, booking u
 ![Booking Reports](booking%20by%20report.png)
 
 ---
+## Postman API Testing
 
+The Marriage Hall Booking Management System provides REST APIs for managing marriage hall bookings.
+
+### Live Application
+
+**Base URL:**
+```text
+https://marriage-hall-booking-system-sm.onrender.com
+```
+
+### API Endpoints
+
+The known booking API base path is:
+
+```text
+/api/v1/hall-bookings
+```
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/v1/hall-bookings` | Retrieve all bookings |
+| GET | `/api/v1/hall-bookings/{id}` | Retrieve a booking by ID |
+| POST | `/api/v1/hall-bookings` | Create a new booking |
+| PUT | `/api/v1/hall-bookings/{id}` | Update an existing booking |
+| DELETE | `/api/v1/hall-bookings/{id}` | Delete a booking |
+
+**Note:** Confirm the individual controller mappings before using these routes. The exact cancellation endpoint and hall-list endpoint should also be documented from their controller mappings.
+
+### Testing with Postman
+
+1. Install and open [Postman](https://www.postman.com/downloads/).
+2. Create a new HTTP request.
+3. Enter the live application URL and API endpoint.
+4. Select the appropriate HTTP method.
+5. For POST and PUT requests, select **Body → raw → JSON**.
+6. Send the request and inspect the response.
+
+### Sample Booking JSON
+
+```json
+{
+  "customerName": "Test Customer",
+  "hallName": "Sree Lakshmi Kalyana Mantapa",
+  "eventDate": "2026-12-25",
+  "hallCapacity": 120,
+  "rentAmount": 25000,
+  "bookingStatus": "CONFIRMED"
+}
+```
+
+Use this payload only if it matches the request DTO or entity fields accepted by your API.
+
+### Technologies Used
+
+- Java 17
+- Spring Boot 3.4.2
+- Spring Data JPA
+- Hibernate
+- MySQL-compatible TiDB Cloud
+- Maven
+- Render Cloud Hosting
+- Postman for API testing
+
+### Live Project
+
+[Open Marriage Hall Booking Management System](https://marriage-hall-booking-system-sm.onrender.com)
 ## ✨ Features
 
 - Add new marriage hall bookings.
