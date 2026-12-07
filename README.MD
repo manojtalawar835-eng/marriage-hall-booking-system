@@ -39,11 +39,11 @@ The known booking API base path is:
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| GET | `/api/v1/hall-bookings` | Retrieve all bookings |
-| GET | `/api/v1/hall-bookings/{id}` | Retrieve a booking by ID |
-| POST | `/api/v1/hall-bookings` | Create a new booking |
-| PUT | `/api/v1/hall-bookings/{id}` | Update an existing booking |
-| DELETE | `/api/v1/hall-bookings/{id}` | Delete a booking |
+| GET | `https://marriage-hall-booking-system-sm.onrender.com/api/v1/hall-bookings` | Retrieve all bookings |
+| GET | `https://marriage-hall-booking-system-sm.onrender.com/api/v1/hall-bookings/{id}` | Retrieve a booking by ID |
+| POST | `https://marriage-hall-booking-system-sm.onrender.com/api/v1/hall-bookings` | Create a new booking |
+| PUT | `https://marriage-hall-booking-system-sm.onrender.com/api/v1/hall-bookings/{id}` | Update an existing booking |
+| DELETE | `https://marriage-hall-booking-system-sm.onrender.com/api/v1/hall-bookings/{id}` | Delete a booking |
 
 **Note:** Confirm the individual controller mappings before using these routes. The exact cancellation endpoint and hall-list endpoint should also be documented from their controller mappings.
 
