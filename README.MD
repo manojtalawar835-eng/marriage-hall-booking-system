@@ -24,6 +24,45 @@ The Marriage Hall Booking Management System provides REST APIs for managing marr
 
 ### Live Application
 
+
+Live Application URL
+
+https://marriage-hall-booking-system-sm.onrender.com
+
+API Documentation
+
+API Base URL
+
+https://marriage-hall-booking-system-sm.onrender.com/api/v1/hall-bookings
+
+API Endpoints
+
+1. GET - Retrieve All Bookings
+
+https://marriage-hall-booking-system-sm.onrender.com/api/v1/hall-bookings
+
+2. GET - Retrieve Booking by ID
+
+https://marriage-hall-booking-system-sm.onrender.com/api/v1/hall-bookings/{id}
+
+3. POST - Create a New Booking
+
+https://marriage-hall-booking-system-sm.onrender.com/api/v1/hall-bookings
+
+4. PUT - Update an Existing Booking
+
+https://marriage-hall-booking-system-sm.onrender.com/api/v1/hall-bookings/{id}
+
+5. DELETE - Delete a Booking
+
+https://marriage-hall-booking-system-sm.onrender.com/api/v1/hall-bookings/{id}
+
+6. GET - Retrieve Available Marriage Halls
+
+https://marriage-hall-booking-system-sm.onrender.com/halls
+
+Note: Confirm the hall-list route against your deployed controller mapping before publishing it.
+
 **Base URL:**
 ```text
 https://marriage-hall-booking-system-sm.onrender.com
