@@ -27,13 +27,13 @@ The Marriage Hall Booking Management System provides REST APIs for managing marr
 
 Live Application URL
 
-https://marriage-hall-booking-system-sm.onrender.com
+https://marriage-hall-booking-system-production.up.railway.app
 
 API Documentation
 
 API Base URL
 
-https://marriage-hall-booking-system-sm.onrender.com/api/v1/hall-bookings
+https://marriage-hall-booking-system-production.up.railway.app/api/v1/hall-bookings
 
 API Endpoints
 
