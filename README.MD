@@ -39,33 +39,33 @@ API Endpoints
 
 1. GET - Retrieve All Bookings
 
-https://marriage-hall-booking-system-sm.onrender.com/api/v1/hall-bookings
+https://marriage-hall-booking-system-production.up.railway.app/api/v1/hall-bookings
 
 2. GET - Retrieve Booking by ID
 
-https://marriage-hall-booking-system-sm.onrender.com/api/v1/hall-bookings/{id}
+https://marriage-hall-booking-system-production.up.railway.app/api/v1/hall-bookings/{id}
 
 3. POST - Create a New Booking
 
-https://marriage-hall-booking-system-sm.onrender.com/api/v1/hall-bookings
+https://marriage-hall-booking-system-production.up.railway.app/api/v1/hall-bookings
 
 4. PUT - Update an Existing Booking
 
-https://marriage-hall-booking-system-sm.onrender.com/api/v1/hall-bookings/{id}
+https://marriage-hall-booking-system-production.up.railway.app/api/v1/hall-bookings/{id}
 
 5. DELETE - Delete a Booking
 
-https://marriage-hall-booking-system-sm.onrender.com/api/v1/hall-bookings/{id}
+https://marriage-hall-booking-system-production.up.railway.app/api/v1/hall-bookings/{id}
 
 6. GET - Retrieve Available Marriage Halls
 
-https://marriage-hall-booking-system-sm.onrender.com/halls
+https://marriage-hall-booking-system-production.up.railway.app/halls
 
 Note: Confirm the hall-list route against your deployed controller mapping before publishing it.
 
 **Base URL:**
 ```text
-https://marriage-hall-booking-system-sm.onrender.com
+https://marriage-hall-booking-system-production.up.railway.app
 ```
 
 ### API Endpoints
@@ -78,11 +78,11 @@ The known booking API base path is:
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| GET | `https://marriage-hall-booking-system-sm.onrender.com/api/v1/hall-bookings` | Retrieve all bookings |
-| GET | `https://marriage-hall-booking-system-sm.onrender.com/api/v1/hall-bookings/{id}` | Retrieve a booking by ID |
-| POST | `https://marriage-hall-booking-system-sm.onrender.com/api/v1/hall-bookings` | Create a new booking |
-| PUT | `https://marriage-hall-booking-system-sm.onrender.com/api/v1/hall-bookings/{id}` | Update an existing booking |
-| DELETE | `https://marriage-hall-booking-system-sm.onrender.com/api/v1/hall-bookings/{id}` | Delete a booking |
+| GET | `/api/v1/hall-bookings` | Retrieve all bookings |
+| GET | `/api/v1/hall-bookings/{id}` | Retrieve a booking by ID |
+| POST | `/api/v1/hall-bookings` | Create a new booking |
+| PUT | `/api/v1/hall-bookings/{id}` | Update an existing booking |
+| DELETE | `/api/v1/hall-bookings/{id}` | Delete a booking |
 
 **Note:** Confirm the individual controller mappings before using these routes. The exact cancellation endpoint and hall-list endpoint should also be documented from their controller mappings.
 
